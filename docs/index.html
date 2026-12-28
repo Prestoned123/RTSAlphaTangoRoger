@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hearthvale · Seabell Isle</title>
+<title>Hearthvale · The Sunward Vale</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#53b8ca;color:#482a23;font: bold 16px Georgia,serif;overflow:hidden;user-select:none}canvas{position:fixed;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 header,aside,footer,#hint{position:fixed;display:flex;align-items:center;gap:14px}
@@ -9,8 +9,17 @@ header{top:22px;left:24px;padding:10px 22px 10px 12px}h1{font-size:28px;letter-s
 footer,#hint{bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap}button{font: bold 19px Georgia;padding:11px 19px;cursor:pointer;transition:.14s}button:hover,button:focus-visible{background:#ffda81;translate:0 -4px}button:active{translate:0 2px}kbd{font: bold 12px sans-serif;border:1px solid #ba915c;border-radius:5px;padding:3px 5px}#hint{bottom:103px;color:white;background:#243535de;border:1px solid #fff5c378;border-radius:24px;padding:9px 20px;font:600 14px system-ui;text-shadow:0 1px #35241b}#hint:before{content:'✦';color:#ffd679}#hint:after{content:'✦';color:#ffd679}
 @media(max-width:700px),(max-height:550px){header,aside{top:10px;gap:5px;padding:7px 10px}header{left:8px}aside{right:8px;font-size:14px}header svg{width:34px;height:34px}h1{font-size:17px}select{font-size:12px}button{padding:10px;font-size:15px;gap:3px}kbd{display:none}svg{width:24px;height:24px}footer{gap:6px;bottom:15px}#hint{bottom:76px;font-size:12px;gap:5px;padding:6px 11px}span{gap:2px}}
 @media(max-width:370px){header svg{display:none}aside svg{width:19px}}
+
+#net,#task,#guide{position:fixed;font:600 14px system-ui;color:#fff9d8;text-shadow:0 1px 3px #211c15;background:#172e2fd9;border-radius:8px;padding:7px 12px}
+#net{top:112px;left:24px}#task{top:96px;right:24px;white-space:pre}
+#guide{bottom:18px;left:18px;font-size:12px;line-height:1.7}
+#life{background:#5e3829;border-radius:6px;padding:2px;margin-top:3px}
+#health{background:#db4731;height:6px;border-radius:6px}
+body{touch-action:none}
+@media(max-width:1040px){#guide{display:none}}
+@media(max-width:700px),(max-height:550px){#net,#task{top:86px;font-size:11px;padding:4px 6px}#net{left:8px}#task{right:8px}button{padding:10px 8px;font-size:14px}header,aside{transform:scale(.94)}header{transform-origin:left top}aside{transform-origin:right top}}
 </style>
 <canvas></canvas>
-<header class="paper"><svg viewBox="0 0 60 60" fill="#ffe1a0" stroke="#452d30" stroke-linejoin="round" stroke-width="2.2"><circle cx="30" cy="30" r="28" fill="#407c80"/><path d="M10 50Q30 30 50 50Q30 66 10 50" fill="#d65336"/><path d="M13 22Q5 54 31 48Q51 49 46 23"/><path d="M12 39L7 26L18 13L44 19L51 39L38 29L39 36L25 27L19 36L18 30Z" fill="#783f32"/><path d="M3 28L16 20L26 4L46 6L37 10L45 20L57 27Q31 21 3 28Z" fill="#435787"/><path d="M17 20L20 15L42 15L45 21Z" fill="#ef9c37"/><path d="M32 10L34 15L39 17L34 19L32 24L29 19L24 17L29 15Z" fill="#fff19a"/><path d="M23 36v5M36 36v5" stroke-width="3.5"/><path d="M27 43q3 3 6 0" fill="none"/></svg><div><h1>Hearthvale</h1><select aria-label="Choose class"><option>Warrior</option><option>Ranger</option><option selected>Mage</option><option>Rogue</option><option>Cleric</option></select></div></header>
-<aside class="paper"></aside><div id="hint" role="status"></div><footer></footer>
+<header class="paper"><svg viewBox="0 0 60 60" fill="#ffe1a0" stroke="#452d30" stroke-linejoin="round" stroke-width="2.2"><circle cx="30" cy="30" r="28" fill="#407c80"/><path d="M10 50Q30 30 50 50Q30 66 10 50" fill="#d65336"/><path d="M13 22Q5 54 31 48Q51 49 46 23"/><path d="M12 39L7 26L18 13L44 19L51 39L38 29L39 36L25 27L19 36L18 30Z" fill="#783f32"/><path d="M3 28L16 20L26 4L46 6L37 10L45 20L57 27Q31 21 3 28Z" fill="#435787"/><path d="M17 20L20 15L42 15L45 21Z" fill="#ef9c37"/><path d="M32 10L34 15L39 17L34 19L32 24L29 19L24 17L29 15Z" fill="#fff19a"/><path d="M23 36v5M36 36v5" stroke-width="3.5"/><path d="M27 43q3 3 6 0" fill="none"/></svg><div><h1>Hearthvale</h1><select aria-label="Choose class"><option>Warrior</option><option>Ranger</option><option selected>Mage</option><option>Rogue</option><option>Cleric</option></select><div id="life"><div id="health"></div></div></div></header>
+<div id="net"></div><div id="task"></div><div id="guide">WASD &nbsp; Move &nbsp; · &nbsp; Shift &nbsp; Sprint<br>Drag &nbsp; Orbit &nbsp; · &nbsp; Scroll &nbsp; Zoom</div><aside class="paper"></aside><div id="hint" role="status"></div><footer></footer>
 <script src="game.js"></script></html>

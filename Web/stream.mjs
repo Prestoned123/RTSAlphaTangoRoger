@@ -1,26 +1,58 @@
-// Node 22+. Streams validated action IDs only to the local overlay.
+import {WebSocketServer} from 'ws';
+import {fresh,step,input,join,donate} from './valley.mjs';
+import {existsSync,writeFileSync,renameSync,mkdirSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import {createInterface} from 'node:readline';
-const host='127.0.0.1:17632', clients=new Set(), last=new Map(), seen=new Set();
+
+const port=Number(process.env.VALE_PORT||17632),host='127.0.0.1:'+port, last=new Map(),seen=new Set();
+mkdirSync('Saved',{recursive:true});
+const path='Saved/valley-'+port+'.json';
+const state=fresh(existsSync(path)?JSON.parse(readFileSync(path,'utf8')):{});
+let saved='';
+function persist(){
+ const data=JSON.stringify(state.bank);
+ if(data!==saved){writeFileSync(path+'.tmp',data);renameSync(path+'.tmp',path);saved=data}
+}
 const files=new Map([['/',readFileSync('docs/index.html')],['/game.js',readFileSync('docs/game.js')]]);
-createServer((req,res)=>{
+const http=createServer((req,res)=>{
  if(req.headers.host!==host||req.method!=='GET'){res.writeHead(403).end();return}
  if(files.has(req.url)){
   res.writeHead(200,{'Content-Type':req.url==='/'?'text/html; charset=utf-8':'application/javascript','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"}).end(files.get(req.url));return
  }
- if(req.url!=='/events'){res.writeHead(404).end();return}
- res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store'});
- res.write(': connected\n\n');clients.add(res);res.on('close',()=>clients.delete(res));
-}).listen(17632,'127.0.0.1',()=>console.log('Open http://'+host+'/'));
+
+ res.writeHead(404).end()
+});
+const ws=new WebSocketServer({server:http,path:'/play',maxPayload:256,verifyClient:({origin,req})=>origin==='http://'+host&&req.headers.host===host&&state.players.length<128});
+let serial=0,frame=0;
+ws.on('connection',socket=>{
+ const p=join(state,++serial);
+ socket.send(JSON.stringify({id:p.id}));
+ let count=0,t=Date.now();
+ socket.on('error',()=>socket.terminate());
+ socket.on('message',raw=>{
+  if(Date.now()-t>1000){t=Date.now();count=0}
+  if(++count>65)return;
+  try{input(state,p,JSON.parse(raw.toString()))}catch{socket.close(1003)}
+ });
+ socket.on('close',()=>{state.players=state.players.filter(x=>x!==p)})
+});
+http.listen(port,'127.0.0.1',()=>console.log('Hearthvale http://'+host+'/'));
+setInterval(()=>{
+ step(state,.05);
+ if(++frame%5===0)persist();
+ if(frame%2||!state.players.length)return;
+ const payload=JSON.stringify({bank:state.bank,mobs:state.mobs,players:state.players.map(p=>[p.id,p.x,p.z,p.yaw,p.job,p.hp,p.skill,p.hit>0,p.info,p.tx,p.tz])},(k,v)=>typeof v==='number'?Math.round(v*100)/100:v);
+ for(const c of ws.clients)if(c.readyState===1&&c.bufferedAmount<65536)c.send(payload)
+},50);
 let next=0;
 function command(text,user,id){
  const action=['!wood','!mine','!build'].indexOf(text.trim().toLowerCase());
  const now=Date.now();
- if(action<0||!clients.size||seen.has(id)||now<next||now<(last.get(user)||0))return;
+ if(action<0||!state.players.length||seen.has(id)||now<next||now<(last.get(user)||0))return;
  seen.add(id);if(seen.size>2048)seen.delete(seen.values().next().value);
  last.set(user,now+(user==='console'?250:1800));next=now+250;
- for(const c of clients)c.write('data: '+action+'\n\n')
+ donate(state,action);persist()
 }
 setInterval(()=>{for(const [user,t] of last)if(t<Date.now())last.delete(user)},60000);
 createInterface({input:process.stdin}).on('line',s=>command(s,'console',crypto.randomUUID()));

@@ -5,7 +5,8 @@
     "build": "esbuild Web/main.js --bundle --minify --outfile=docs/game.js"
   },
   "dependencies": {
-    "three": "0.180.0"
+    "three": "0.180.0",
+    "ws": "8.23.4"
   },
   "devDependencies": {
     "esbuild": "0.25.12"
