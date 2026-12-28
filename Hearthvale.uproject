@@ -1,0 +1,11 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Modules": [
+    {
+      "Name": "Hearthvale",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

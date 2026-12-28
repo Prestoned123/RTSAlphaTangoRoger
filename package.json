@@ -1,0 +1,13 @@
+{
+  "name": "hearthvale-isle",
+  "private": true,
+  "scripts": {
+    "build": "esbuild Web/main.js --bundle --minify --outfile=docs/game.js"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

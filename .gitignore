@@ -1,0 +1,14 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Content/
+Build/
+.vs/
+*.log
+*.sln
+*.env
+*.pdb
+*.uasset
+*.umap
+node_modules/
