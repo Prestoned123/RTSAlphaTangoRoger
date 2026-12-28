@@ -166,3 +166,9 @@ function frame(t){
  hero.rotation.y=angle;sails.rotation.z=-t*.00048-.4;renderer.render(scene,cam)
 }
 requestAnimationFrame(frame);
+
+if(location.host==='127.0.0.1:17632'){
+ const chat=new EventSource('/events');
+ chat.onmessage=e=>{if(/^[012]$/.test(e.data))act(Number(e.data))};
+ chat.onerror=()=>hud('Local chat bridge disconnected')
+}

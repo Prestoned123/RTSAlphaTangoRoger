@@ -19,3 +19,9 @@ The project looks for [Free Pack – Rocks Stylized](https://www.fab.com/listing
 Edit Web/main.js for the scene, costs, actions and local state. The interface and vector icons are in docs/index.html and Web/main.js. Run npm ci then npm run build. Serve docs over HTTP. Commit docs/game.js with source changes for Pages. Mirror rule changes in AValeState::Apply in Source/Hearthvale/Vale.cpp. Keep trusted resource changes on the host. The current cap is six plots.
 
 Suggested first change: vote on the next building, then add a new recipe and a matching model. Do not put tokens, private saves or purchased content into this repository.
+
+## Streamer mode (Node 22+)
+
+Run `node Web/stream.mjs` from the project root and open http://127.0.0.1:17632/ in one browser window. Capture it for the stream. Rehearse by entering !wood, !mine and !build in the terminal. Commands apply to that local browser's village. The public Pages URL gives each visitor a separate save.
+
+For live chat, supply TWITCH_USER_TOKEN as a private process environment variable before starting. Use a broadcaster user access token for your own Twitch app with user:read:chat, without an oauth: prefix. Never put tokens in the repository, URL or stream. See https://dev.twitch.tv/docs/chat/authenticating/ . The bridge validates the token and subscribes to channel.chat.message with EventSub. Look for "Twitch chat connected". Commands are limited to one every 1.8 seconds per chatter and four per second overall. Extra commands are dropped. Restart with a fresh token on expiry. No Twitch chat messages are sent or archived.
